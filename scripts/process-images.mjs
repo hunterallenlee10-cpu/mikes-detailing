@@ -3,6 +3,7 @@
 //   npm run images            (everything)
 //   npm run images -- --logo-only
 //   npm run images:lowglow    (only the LowGlow example photos + clips; needs ffmpeg)
+//   npm run images -- --skip-lowglow   (leave the LowGlow media as it is; no download, no ffmpeg)
 //
 // Input:  .raw-photos/*.jpg   (originals from Google Drive — gitignored, never served)
 // Output: public/images/site/<slug>-<width>.{avif,webp}
@@ -91,6 +92,10 @@ const PHOTOS = [
     blur: [[0.168, 0.622, 0.23, 0.672]],
     crop: [0, 0, 1, 0.78],
   },
+  // Car audio: a radio harness from another shop, and the one Mike rebuilt (Audio page).
+  // Not graded, so the wire colours stay true.
+  { slug: "audio-harness-before", file: "24-audio-harness-before.jpg", crop: [0.25, 0.14, 0.97, 0.7], grade: false },
+  { slug: "audio-harness-after", file: "25-audio-harness-after.jpg", crop: [0.2, 0.125, 0.78, 0.985], grade: false },
 ];
 
 // LowGlow example media for the Lighting page ("See it lit"): stand-ins until Mike has his
@@ -317,6 +322,7 @@ if (!lowglowOnly) {
   else console.log("… logo original not found, keeping current logo files");
   if (process.argv.includes("--logo-only")) process.exit(0);
 }
+const skipLowglow = process.argv.includes("--skip-lowglow");
 const fresh = {};
 if (!lowglowOnly)
   for (const p of PHOTOS) {
@@ -324,11 +330,13 @@ if (!lowglowOnly)
     else if (manifest[p.slug]) console.log(`… ${p.slug}: original not found, keeping current files`);
     else throw new Error(`Missing ${p.file} and no existing output for ${p.slug}`);
   }
-for (const p of LOWGLOW_PHOTOS) {
-  await fetchOnce(p.url, p.file);
-  await processPhoto(p, fresh);
+if (!skipLowglow) {
+  for (const p of LOWGLOW_PHOTOS) {
+    await fetchOnce(p.url, p.file);
+    await processPhoto(p, fresh);
+  }
+  for (const v of LOWGLOW_VIDEOS) await processVideo(v);
 }
-for (const v of LOWGLOW_VIDEOS) await processVideo(v);
 // Keep PHOTOS order; drop entries no longer listed.
 const merged = Object.fromEntries([...PHOTOS, ...LOWGLOW_PHOTOS].map((p) => [p.slug, fresh[p.slug] ?? manifest[p.slug]]));
 Object.keys(manifest).forEach((k) => delete manifest[k]);

@@ -746,6 +746,28 @@ export type LightingExample = {
   photos: { slug: PhotoSlug; alt: string; position?: string }[];
   credit: string;
 };
+
+/** Audio page: before / after of a radio harness Mike rebuilt. Set show: false to hide the section. */
+export const harnessFix = {
+  show: true,
+  eyebrow: "Clean wiring · Before & after",
+  titleA: "We fix messes",
+  titleB: "that other shops cause.",
+  lead: "We do very clean installs. This radio harness came in from another shop — Mike rebuilt it from scratch.",
+  before: {
+    photo: "audio-harness-before",
+    alt: "Radio wiring harness from another shop: a tangle of loose wires joined with bulky pink and blue crimp connectors",
+    caption: "How it came in: bulky crimp connectors, loose ends and a tangle of wire.",
+    position: "50% 50%",
+  },
+  after: {
+    photo: "audio-harness-after",
+    alt: "The rebuilt radio wiring harness: wires bundled and zip-tied, joints sealed in heat shrink, each wire labeled",
+    caption: "The harness Mike made: bundled, tied, labeled and sealed in heat shrink.",
+    position: "50% 50%",
+  },
+} as const;
+
 export const lightingExamples: { show: boolean; note: string; items: LightingExample[] } = {
   show: true,
   note: "These photos and clips come from LowGlow, the kits we install as a LowGlow Certified Dealer. Photos from our own bay are on the way.",

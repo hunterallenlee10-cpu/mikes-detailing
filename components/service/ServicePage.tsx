@@ -18,6 +18,7 @@ import { CeilingBackdrop } from "../hex/HexCeiling";
 import { VideoClip } from "../VideoClip";
 import { BrandStrip } from "./BrandStrip";
 import { LightingExamples } from "./LightingExamples";
+import { HarnessBeforeAfter } from "./HarnessBeforeAfter";
 
 const QUOTE_PRESET: Record<ServiceSlug, string[]> = {
   "auto-detailing": ["Full Interior & Exterior Detail"],
@@ -173,6 +174,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           </Container>
         </section>
       )}
+      {s.feature === "audio" && <HarnessBeforeAfter />}
 
       {/* Included */}
       <section className="relative py-20 sm:py-28" aria-labelledby="incl-title">
