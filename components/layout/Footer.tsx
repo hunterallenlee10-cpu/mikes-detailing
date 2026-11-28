@@ -114,7 +114,7 @@ export function Footer() {
                 href={business.websiteCredit.url}
                 target="_blank"
                 rel="noopener"
-                className="underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
               >
                 {business.websiteCredit.label}
               </a>
