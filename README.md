@@ -99,6 +99,7 @@ npm run images:lowglow
 | 16 | C8 underglow in the bay (Nov 2026) | Lighting hero + home Lighting card, gallery (replaces the drawn underglow illustration) |
 | 17, 18, 21 | Red C6 Corvette (Nov 2026) | Gallery: front in the bay (plate blurred), flag reflection, interior. 19 (second front shot) and 20 (open hatch) not used. |
 | 22, 23 | '71 Chevelle SS, ceramic coating (Nov 2026) | Gallery: front and rear (vanity plate blurred) |
+| 24, 25 | Radio harness before / after (Nov 2026) | Audio page "We fix messes that other shops cause" section (`harnessFix` in `content/site.ts`; not colour-graded) |
 
 The script keeps any photo whose original isn't on your machine exactly as it is, so you can add new photos without having every old original.
 
