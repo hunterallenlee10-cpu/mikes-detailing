@@ -43,13 +43,16 @@ export function MeetMike({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
           />
           <div className="mt-6 grid gap-4 text-lg leading-relaxed text-chrome/90" {...rv}>
             <p>
-              I started {business.name} in {business.established} and I run it full time. A thousand-plus details later, we just opened our own shop on Point Lookout Rd in Leonardtown — hex lights, the whole thing.
+              I&apos;m Mike, the owner of {business.name} in Leonardtown, Maryland. I started with detailing, and over time the shop grew to include window tint, car audio, custom lighting, and vehicle accessories. Whether I&apos;m bringing a daily driver back to life or putting the finishing touches on a build, I take pride in doing the job right.
             </p>
             <p>
-              I&apos;m an IGL Coatings Certified Installer and a LowGlow Certified Dealer &amp; Installer, and I know electrical. Every install looks factory: clean connections, no exposed components anywhere.
+              I offer interior and exterior detailing, ceramic coatings, window tint, car audio upgrades, and accessory installation. I also install ambient lighting, underglow, and starlight headliners. I&apos;m a certified IGL Coatings installer and a LowGlow dealer and certified installer.
             </p>
             <p>
-              And I&apos;ll give it to you straight. On a 2025 Z06 with GM&apos;s thin factory clear coat, I recommended a polish instead of a heavy cut — so the owner keeps that clear for UV protection down the road. I won&apos;t upsell you into damage.
+              I take the quality of the parts and accessories I use just as seriously as the quality of the installation. I&apos;ll help you choose products that fit your vehicle, your goals, and your budget. I pay attention to how everything fits and functions, right down to how the wiring is secured behind the panels.
+            </p>
+            <p>
+              If you&apos;re in Southern Maryland and have something in mind for your vehicle, get in touch. I&apos;d be happy to hear what you have in mind and help you find the best fit for you and your vehicle.
             </p>
             <p className="font-bold text-white">We love when customers come in and chat. Stop by for questions, quotes, products — or just to talk cars.</p>
           </div>
