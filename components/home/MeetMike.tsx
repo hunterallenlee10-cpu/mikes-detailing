@@ -37,7 +37,7 @@ export function MeetMike({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
             as={headingAs}
             title={
               <span id="mike-title">
-                <span className="chrome">Hey, I&apos;m Mike.</span> <span className="text-red">Come holla.</span>
+                <span className="chrome">Owner-operated.</span> <span className="text-red">Done right.</span>
               </span>
             }
           />
@@ -54,7 +54,7 @@ export function MeetMike({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
             <p>
               If you&apos;re in Southern Maryland and have something in mind for your vehicle, get in touch. I&apos;d be happy to hear what you have in mind and help you find the best fit for you and your vehicle.
             </p>
-            <p className="font-bold text-white">We love when customers come in and chat. Stop by for questions, quotes, products — or just to talk cars.</p>
+            <p className="font-bold text-white">Or just stop by the shop — we love to talk cars.</p>
           </div>
           <dl className="mt-8 grid grid-cols-2 gap-3" data-reveal>
             {stats.map((s) => (

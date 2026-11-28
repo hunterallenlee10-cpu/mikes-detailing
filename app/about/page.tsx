@@ -11,13 +11,13 @@ import { Container, SectionHead } from "@/components/ui";
 export const metadata = pageMeta({
   title: "About Mike Tippett | Mike's Automotive Detailing, Leonardtown MD",
   description:
-    "Meet Mike Tippett: full-time detailer since 2020, 1,000+ details, IGL Coatings Certified Installer and LowGlow Certified Dealer with a new shop in Leonardtown, MD.",
+    "Meet Mike Tippett, owner of Mike's Automotive Detailing in Leonardtown, MD: detailing, ceramic coatings, window tint, car audio and custom lighting. IGL Coatings Certified Installer and LowGlow Certified Dealer.",
   path: "/about",
 });
 
 const values = [
-  { t: "Honest advice", b: "If your clear coat can't take a heavy cut, we'll tell you — and recommend the safer option." },
-  { t: "Factory-clean installs", b: "No exposed components anywhere. Clean connections so installs don't cause long-term issues." },
+  { t: "The right fit", b: "We help you choose products that fit your vehicle, your goals and your budget — and tell you when the safer option is the better one." },
+  { t: "Clean installs", b: "Quality parts, installed right — down to how the wiring is secured behind the panels." },
   { t: "Kept in the loop", b: "Updates by text, call and video while your ride is with us." },
   { t: "Come in and chat", b: "Questions, quotes, products, merch — or just talk cars. The door's open." },
 ];
