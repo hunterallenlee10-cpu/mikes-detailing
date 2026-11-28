@@ -63,7 +63,11 @@ export const business = {
   /** LowGlow kit shop. Swap for Mike's dealer link / code when he has one. */
   lowglowUrl: "https://lowglow.shop", // [CONFIRM] dealer link or discount code
   lowglowCode: "", // [CONFIRM]
-  websiteCredit: { label: "Website by Lee Enterprises Unlimited", show: true },
+  websiteCredit: {
+    label: "Website Built and Operated by Lee Enterprises Unlimited",
+    url: "https://leeenterprisesunlimited.com",
+    show: true,
+  },
 } as const;
 
 export const SMS_PREFILL = "Hey Mike! I found you on your website and I'd like a quote. My vehicle is a ";

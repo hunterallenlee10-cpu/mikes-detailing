@@ -108,7 +108,18 @@ export function Footer() {
           <p>
             © {year} {business.name}. {business.tagline}.
           </p>
-          {business.websiteCredit.show && <p>{business.websiteCredit.label}</p>}
+          {business.websiteCredit.show && (
+            <p>
+              <a
+                href={business.websiteCredit.url}
+                target="_blank"
+                rel="noopener"
+                className="underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {business.websiteCredit.label}
+              </a>
+            </p>
+          )}
         </div>
       </Container>
     </footer>
