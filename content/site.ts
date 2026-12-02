@@ -64,7 +64,7 @@ export const business = {
   lowglowUrl: "https://lowglow.shop", // [CONFIRM] dealer link or discount code
   lowglowCode: "", // [CONFIRM]
   websiteCredit: {
-    label: "Website Built and Operated by Lee Enterprises Unlimited",
+    label: "Lee Enterprises Unlimited",
     url: "https://leeenterprisesunlimited.com",
     show: true,
   },
