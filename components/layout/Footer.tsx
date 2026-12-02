@@ -110,6 +110,7 @@ export function Footer() {
           </p>
           {business.websiteCredit.show && (
             <p>
+              Built and operated by{" "}
               <a
                 href={business.websiteCredit.url}
                 target="_blank"
@@ -118,6 +119,7 @@ export function Footer() {
               >
                 {business.websiteCredit.label}
               </a>
+              .
             </p>
           )}
         </div>
