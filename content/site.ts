@@ -732,6 +732,34 @@ export const giftCards = {
   terms: "Good toward any service at Mike's Automotive Detailing. No cash value. Treat it like cash — Mike can look up and reissue a lost certificate.", // [CONFIRM]
 };
 
+/* ──────────────────────────────── Apparel ──────────────────────────────────── */
+// Hoodie preorders on /apparel. The form emails each order to Mike (same inbox as quotes),
+// then the customer pays the total with PayPal (paypal.me link below, amount pre-filled).
+// PayPal.me can't tell the website a payment went through, so match each order email
+// to a PayPal payment (the customer is asked to put their name in the PayPal note).
+//  • open: false → the form is replaced with "Preorders are closed — text Mike".
+//  • taxRate: Maryland sales tax (6%). Charged on the hoodies; shipping is not taxed
+//    (Maryland doesn't tax a separately stated delivery charge). Set taxShipping: true to change that.
+export const apparel = {
+  open: true,
+  paypal: "MikesAutoCareService", // paypal.me/MikesAutoCareService
+  item: {
+    name: "Shop Hoodie",
+    color: "Black",
+    price: 45,
+    description:
+      "Heavyweight black pullover. Front: shop logo on the chest and “In GOD we MUST” with the cross. Back: the full Mike's Automotive Detailing sunset logo, the services list, IGL Coatings & LowGlow, and the website.",
+  },
+  sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+  maxQuantity: 10,
+  shipping: 15, // flat rate per order
+  taxRate: 0.06,
+  taxShipping: false,
+  pickupNote: "Pick up at the shop — 26005 Point Lookout Rd, Leonardtown. Mike will text you when it's in.",
+  shipNote: "Flat $15 shipping, anywhere in the US. Mike will text you when it ships.",
+  image: { src: "/images/apparel/shop-hoodie-front-back.webp", width: 1774, height: 887, alt: "Black Mike's Automotive Detailing hoodie, front and back" },
+};
+
 /* ──────────────────────── Lighting examples (LowGlow) ─────────────────────── */
 // Shown on /lighting until Mike has his own ambient + starlight install photos.
 // Photos and clips are LowGlow's own (lowglow.shop) and are credited on the page.
@@ -838,5 +866,6 @@ export const nav = [
   { label: "Gallery", href: "/gallery" },
   { label: "Reviews", href: "/reviews" },
   { label: "About", href: "/about" },
+  { label: "Apparel", href: "/apparel" },
   { label: "Visit", href: "/contact" },
 ];

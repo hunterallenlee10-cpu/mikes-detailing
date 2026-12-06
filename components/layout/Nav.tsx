@@ -153,7 +153,7 @@ export function Nav() {
               key={n.href}
               href={n.href}
               aria-current={pathname === n.href ? "page" : undefined}
-              className="rounded-full px-5 py-2.5 text-base font-extrabold tracking-wide text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-red aria-[current=page]:text-white"
+              className="rounded-full px-4 py-2.5 text-base font-extrabold tracking-wide text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-red aria-[current=page]:text-white xl:px-5"
             >
               {n.label}
             </Link>
@@ -164,7 +164,7 @@ export function Nav() {
           <a
             href={links.tel}
             data-track="call"
-            className="hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_24px_-8px_rgb(227_25_31/0.9)] transition hover:bg-[#f0262c] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-red px-5 py-3 text-sm font-extrabold whitespace-nowrap text-white shadow-[0_8px_24px_-8px_rgb(227_25_31/0.9)] transition hover:bg-[#f0262c] sm:inline-flex"
           >
             <PhoneIcon size={16} />
             Call/Text {business.phone.display}
