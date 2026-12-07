@@ -42,7 +42,8 @@ Open **`content/site.ts`** on GitHub, click the pencil, change the text, and com
 | Name | Required | What it does |
 |---|---|---|
 | `RESEND_API_KEY` | For email quotes | API key from resend.com. **Without it, the quote form still works**: it shows a one-tap "text my quote to Mike" fallback with everything pre-filled. |
-| `QUOTE_TO_EMAIL` | Optional | Where quotes **and hoodie preorders** go. Defaults to `mike_tippett4815@icloud.com`. |
+| `QUOTE_TO_EMAIL` | Optional | Where quotes go. Defaults to `mike_tippett4815@icloud.com`. |
+| `PREORDER_WEBHOOK_URL` | For emailed hoodie preorders | n8n webhook (workflow "Mike's Detailing — Hoodie Preorder Email") that emails each preorder to Mike from Gmail. Keep it secret — this repo is public. Without it, the preorder form falls back to a pre-filled text. A preorder with the last name `Test Order` emails the site builder instead of Mike. |
 | `QUOTE_FROM_EMAIL` | Recommended | Verified sender, e.g. `Mike's Website <quotes@yourdomain.com>`. Until a domain is verified in Resend, the default `onboarding@resend.dev` sender can only deliver to the Resend account owner's own email. |
 | `NEXT_PUBLIC_SITE_URL` | Once a domain is live | e.g. `https://mikesautomotivedetailing.com` — used for canonical URLs, sitemap, and schema. |
 
