@@ -1,11 +1,9 @@
-import { Resend } from "resend";
 import { business } from "@/content/site";
+import { isTestName, sendFormEmail } from "@/lib/formEmail";
 
 /**
- * Quote form endpoint.
- *   RESEND_API_KEY     – required to send email (otherwise the form falls back to a pre-filled text message)
- *   QUOTE_TO_EMAIL     – where quotes go (defaults to Mike's email)
- *   QUOTE_FROM_EMAIL   – verified sender, e.g. "Mike's Website <quotes@yourdomain.com>"
+ * Quote form endpoint. Emails the quote (with photos) to Mike through n8n — see lib/formEmail.ts.
+ * If that isn't set up or fails, the form falls back to a pre-filled text message.
  */
 
 const MAX_PHOTOS = 5;
@@ -71,9 +69,6 @@ export async function POST(request: Request) {
   const total = files.reduce((n, f) => n + f.size, 0);
   if (total > MAX_TOTAL_BYTES || files.some((f) => !f.type.startsWith("image/"))) return json({ ok: false, reason: "invalid_photos" }, 400);
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
-
   const vehicle = [q.year, q.make, q.model].filter(Boolean).join(" ");
   const rows: [string, string][] = [
     ["Name", q.name],
@@ -101,27 +96,18 @@ export async function POST(request: Request) {
       ${q.phone ? `<p style="margin-top:20px"><a href="sms:${esc(q.phone.replace(/[^\d+]/g, ""))}" style="background:#e3191f;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:bold">Text ${esc(q.name)} back</a></p>` : ""}
     </div>`;
 
-  try {
-    const resend = new Resend(key);
-    const attachments = await Promise.all(
-      files.map(async (f, i) => ({ filename: f.name || `photo-${i + 1}.jpg`, content: Buffer.from(await f.arrayBuffer()) })),
-    );
-    const { error } = await resend.emails.send({
-      from: process.env.QUOTE_FROM_EMAIL || "Mike's Website <onboarding@resend.dev>",
-      to: process.env.QUOTE_TO_EMAIL || business.email,
-      replyTo: q.email || undefined,
-      subject: `Quote: ${vehicle || q.vehicleType} — ${q.name}${q.referredBy ? ` (referred by ${q.referredBy})` : ""}`,
-      text,
-      html,
-      attachments,
-    });
-    if (error) {
-      console.error("Resend error", error);
-      return json({ ok: false, reason: "send_failed" }, 502);
-    }
-    return json({ ok: true });
-  } catch (e) {
-    console.error("Quote send failed", e);
-    return json({ ok: false, reason: "send_failed" }, 502);
-  }
+  const attachments = await Promise.all(
+    files.map(async (f, i) => ({ filename: f.name || `photo-${i + 1}.jpg`, mimeType: f.type || "image/jpeg", content: Buffer.from(await f.arrayBuffer()) })),
+  );
+  const result = await sendFormEmail({
+    subject: `Quote: ${vehicle || q.vehicleType} — ${q.name}${q.referredBy ? ` (referred by ${q.referredBy})` : ""}`,
+    html,
+    text,
+    replyTo: q.email,
+    test: isTestName(q.name),
+    attachments,
+  });
+  if (result === "not_configured") return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
+  if (result === "failed") return json({ ok: false, reason: "send_failed" }, 502);
+  return json({ ok: true });
 }
