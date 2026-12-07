@@ -1,11 +1,11 @@
 import { apparel, business } from "@/content/site";
+import { isTestName, sendFormEmail } from "@/lib/formEmail";
 import { money, orderTotals, paypalLink } from "@/lib/preorder";
 
 /**
  * Hoodie preorder endpoint. Checks the order, works out the total (never trusted from the browser),
- * builds the email, and hands it to an n8n workflow that sends it to Mike from Gmail.
- *   PREORDER_WEBHOOK_URL – the n8n webhook URL (Vercel env var; keep it out of the code, it's the only lock on it).
- * Without it, or if n8n fails, the form offers a pre-filled text to Mike instead.
+ * builds the email, and sends it to Mike through n8n — see lib/formEmail.ts.
+ * If that isn't set up or fails, the form offers a pre-filled text to Mike instead.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -59,9 +59,6 @@ export async function POST(request: Request) {
     return json({ ok: false, reason: "invalid" }, 400);
   }
 
-  const hook = process.env.PREORDER_WEBHOOK_URL;
-  if (!hook) return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
-
   const t = orderTotals(apparel, o.quantity, o.ship);
   const name = `${o.firstName} ${o.lastName}`;
   const address = o.ship ? `${o.street}${o.unit ? `, ${o.unit}` : ""}\n${o.city}, ${o.state} ${o.zip}` : "";
@@ -95,26 +92,13 @@ export async function POST(request: Request) {
       <p style="margin-top:20px"><a href="sms:${esc(o.phone.replace(/[^\d+]/g, ""))}" style="background:#e3191f;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:bold">Text ${esc(o.firstName)}</a></p>
     </div>`;
 
-  try {
-    const res = await fetch(hook, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        subject: `Hoodie preorder: ${o.quantity} × ${o.size}${o.ship ? " (ship)" : " (pickup)"} — ${name} — ${money(t.total)}`,
-        html,
-        text,
-        // "Test Order" as the last name sends the email to the site builder instead of Mike.
-        test: o.lastName.toLowerCase() === "test order",
-      }),
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!res.ok) {
-      console.error("Preorder webhook error", res.status, await res.text().catch(() => ""));
-      return json({ ok: false, reason: "send_failed" }, 502);
-    }
-    return json({ ok: true });
-  } catch (e) {
-    console.error("Preorder send failed", e);
-    return json({ ok: false, reason: "send_failed" }, 502);
-  }
+  const result = await sendFormEmail({
+    subject: `Hoodie preorder: ${o.quantity} × ${o.size}${o.ship ? " (ship)" : " (pickup)"} — ${name} — ${money(t.total)}`,
+    html,
+    text,
+    test: isTestName(name),
+  });
+  if (result === "not_configured") return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
+  if (result === "failed") return json({ ok: false, reason: "send_failed" }, 502);
+  return json({ ok: true });
 }
