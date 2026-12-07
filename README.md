@@ -28,6 +28,7 @@ Open **`content/site.ts`** on GitHub, click the pencil, change the text, and com
 | Videos (captions, which page shows which clip) | `videos`, `galleryVideos`, a promo's `video`, a service's `proof.video` |
 | Refer-a-friend rewards | `referral` |
 | Gift cards (Square / Venmo / PayPal links, amounts) | `giftCards` |
+| Hoodie preorders (price, sizes, $15 shipping, 6% MD tax, PayPal link, open/closed) | `apparel` |
 | Reviews | `reviews` — real quotes only; trim with "…", never change words |
 | Gallery captions | `gallery` |
 | FAQ | `faqs` (home) and each service's `faqs` |
@@ -41,7 +42,7 @@ Open **`content/site.ts`** on GitHub, click the pencil, change the text, and com
 | Name | Required | What it does |
 |---|---|---|
 | `RESEND_API_KEY` | For email quotes | API key from resend.com. **Without it, the quote form still works**: it shows a one-tap "text my quote to Mike" fallback with everything pre-filled. |
-| `QUOTE_TO_EMAIL` | Optional | Where quotes go. Defaults to `mike_tippett4815@icloud.com`. |
+| `QUOTE_TO_EMAIL` | Optional | Where quotes **and hoodie preorders** go. Defaults to `mike_tippett4815@icloud.com`. |
 | `QUOTE_FROM_EMAIL` | Recommended | Verified sender, e.g. `Mike's Website <quotes@yourdomain.com>`. Until a domain is verified in Resend, the default `onboarding@resend.dev` sender can only deliver to the Resend account owner's own email. |
 | `NEXT_PUBLIC_SITE_URL` | Once a domain is live | e.g. `https://mikesautomotivedetailing.com` — used for canonical URLs, sitemap, and schema. |
 
