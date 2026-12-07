@@ -1,12 +1,11 @@
-import { Resend } from "resend";
 import { apparel, business } from "@/content/site";
 import { money, orderTotals, paypalLink } from "@/lib/preorder";
 
 /**
- * Hoodie preorder endpoint. Emails the order to Mike — same settings as the quote form:
- *   RESEND_API_KEY, QUOTE_TO_EMAIL (defaults to Mike's email), QUOTE_FROM_EMAIL.
- * Without RESEND_API_KEY it answers "not_configured" and the form offers a pre-filled text instead.
- * The total is worked out here again (never trusted from the browser).
+ * Hoodie preorder endpoint. Checks the order, works out the total (never trusted from the browser),
+ * builds the email, and hands it to an n8n workflow that sends it to Mike from Gmail.
+ *   PREORDER_WEBHOOK_URL – the n8n webhook URL (Vercel env var; keep it out of the code, it's the only lock on it).
+ * Without it, or if n8n fails, the form offers a pre-filled text to Mike instead.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -60,8 +59,8 @@ export async function POST(request: Request) {
     return json({ ok: false, reason: "invalid" }, 400);
   }
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
+  const hook = process.env.PREORDER_WEBHOOK_URL;
+  if (!hook) return json({ ok: false, reason: "not_configured" }); // form shows the text-message fallback
 
   const t = orderTotals(apparel, o.quantity, o.ship);
   const name = `${o.firstName} ${o.lastName}`;
@@ -97,16 +96,20 @@ export async function POST(request: Request) {
     </div>`;
 
   try {
-    const resend = new Resend(key);
-    const { error } = await resend.emails.send({
-      from: process.env.QUOTE_FROM_EMAIL || "Mike's Website <onboarding@resend.dev>",
-      to: process.env.QUOTE_TO_EMAIL || business.email,
-      subject: `Hoodie preorder: ${o.quantity} × ${o.size}${o.ship ? " (ship)" : " (pickup)"} — ${name} — ${money(t.total)}`,
-      text,
-      html,
+    const res = await fetch(hook, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        subject: `Hoodie preorder: ${o.quantity} × ${o.size}${o.ship ? " (ship)" : " (pickup)"} — ${name} — ${money(t.total)}`,
+        html,
+        text,
+        // "Test Order" as the last name sends the email to the site builder instead of Mike.
+        test: o.lastName.toLowerCase() === "test order",
+      }),
+      signal: AbortSignal.timeout(15000),
     });
-    if (error) {
-      console.error("Resend error", error);
+    if (!res.ok) {
+      console.error("Preorder webhook error", res.status, await res.text().catch(() => ""));
       return json({ ok: false, reason: "send_failed" }, 502);
     }
     return json({ ok: true });
