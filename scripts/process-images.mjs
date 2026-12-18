@@ -96,6 +96,13 @@ const PHOTOS = [
   // Not graded, so the wire colours stay true.
   { slug: "audio-harness-before", file: "24-audio-harness-before.jpg", crop: [0.25, 0.14, 0.97, 0.7], grade: false },
   { slug: "audio-harness-after", file: "25-audio-harness-after.jpg", crop: [0.2, 0.125, 0.78, 0.985], grade: false },
+  // Dec 2026: window tint jobs (Tint page "Fresh tint" section + gallery).
+  { slug: "tint-lucid-gravity-front", file: "30-lucid-gravity-tint-front.jpg", blur: [[0.232, 0.614, 0.286, 0.67]], crop: [0, 0, 1, 0.86] },
+  { slug: "tint-lucid-gravity-side", file: "29-lucid-gravity-tint-side.jpg", crop: [0, 0.1, 1, 0.82] },
+  { slug: "tint-chevy-malibu", file: "27-chevy-malibu-tint-bay.jpg", blur: [[0.036, 0.632, 0.07, 0.704]], crop: [0, 0.03, 1, 0.86] },
+  { slug: "tint-honda-civic", file: "26-honda-civic-tint.jpg", blur: [[0, 0.6, 0.018, 0.665]], crop: [0, 0.33, 1, 0.77] },
+  // Looking out through a half-lowered tinted window. Not graded, so the shade difference stays true.
+  { slug: "tint-through-glass", file: "28-tint-view-through-glass.jpg", crop: [0, 0.02, 1, 0.9], grade: false },
 ];
 
 // LowGlow example media for the Lighting page ("See it lit"): stand-ins until Mike has his

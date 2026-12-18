@@ -19,6 +19,7 @@ import { VideoClip } from "../VideoClip";
 import { BrandStrip } from "./BrandStrip";
 import { LightingExamples } from "./LightingExamples";
 import { HarnessBeforeAfter } from "./HarnessBeforeAfter";
+import { TintShowcase } from "./TintShowcase";
 
 const QUOTE_PRESET: Record<ServiceSlug, string[]> = {
   "auto-detailing": ["Full Interior & Exterior Detail"],
@@ -175,6 +176,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         </section>
       )}
       {s.feature === "audio" && <HarnessBeforeAfter />}
+      {s.feature === "tint" && <TintShowcase />}
 
       {/* Included */}
       <section className="relative py-20 sm:py-28" aria-labelledby="incl-title">

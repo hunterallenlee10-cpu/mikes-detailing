@@ -91,7 +91,7 @@ npm run images:lowglow
 | 09 | Monte Carlo gloss | Gallery, process step 5 (watermark cropped) |
 | 10 | Mike pressure washing | About / Meet Mike, gallery (watermark cropped, background truck blurred) |
 | 11 | Chevy Trax | Gallery (caption + watermark cropped, plate blurred) |
-| 12 | Tacoma | Small gallery tile, Tint page (plate + watermark cropped out) |
+| 12 | Tacoma | Small gallery tile (plate + watermark cropped out) |
 | 13 | Shop hex lights | Home hero card, Visit the Shop, Audio page, gallery (straightened 11°) |
 | 14 | Grand opening flyer | Reference only — rebuilt as the native Specials component |
 | 15 | T.N. Bowes HVAC van (Nov 2026) | Fleet hero, gallery (plate blurred) |
@@ -99,6 +99,7 @@ npm run images:lowglow
 | 17, 18, 21 | Red C6 Corvette (Nov 2026) | Gallery: front in the bay (plate blurred), flag reflection, interior. 19 (second front shot) and 20 (open hatch) not used. |
 | 22, 23 | '71 Chevelle SS, ceramic coating (Nov 2026) | Gallery: front and rear (vanity plate blurred) |
 | 24, 25 | Radio harness before / after (Nov 2026) | Audio page "We fix messes that other shops cause" section (`harnessFix` in `content/site.ts`; not colour-graded) |
+| 26–30 | Window tint jobs (Dec 2026): Honda Civic, Chevy Malibu, view out through a half-lowered tinted window, Lucid Gravity side + front | Tint page hero + home Tint card (Lucid front), Tint page "Dark glass. Clean edges." section (`tintShowcase` in `content/site.ts`), gallery "Tint" filter (plates blurred; the through-the-glass shot is not colour-graded) |
 
 The script keeps any photo whose original isn't on your machine exactly as it is, so you can add new photos without having every old original.
 

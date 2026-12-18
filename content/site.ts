@@ -199,7 +199,7 @@ export type Service = {
   proof: { headline: string; body: string; reviewIds: string[]; video?: VideoSlug };
   pricing: { label: string; value: string; note?: string }[];
   faqs: { q: string; a: string }[];
-  feature?: "water" | "process" | "lights" | "audio";
+  feature?: "water" | "process" | "lights" | "audio" | "tint";
 };
 
 export const services: Service[] = [
@@ -438,8 +438,8 @@ export const services: Service[] = [
     short: "Tint",
     card: "Bubble-free tint on the trucks other shops won't touch. Tint removal from $20/window.",
     accent: "red",
-    photo: "toyota-tacoma",
-    photoAlt: "Black Toyota Tacoma front end after an exterior detail",
+    photo: "tint-lucid-gravity-front",
+    photoAlt: "Grey Lucid Gravity with freshly tinted windows under the hexagon LED ceiling in the shop",
     seo: {
       title: "Window Tint & Tint Removal in Leonardtown, MD | Mike's Automotive Detailing",
       description:
@@ -469,6 +469,7 @@ export const services: Service[] = [
       { q: "Do you remove tint?", a: `Yes, tint removal starts at $${prices.tintRemovalPerWindow} per window.` },
       { q: "How dark can I go?", a: "Ask us in the shop — we'll talk through your options for your vehicle. We don't guess at legal limits over the internet." },
     ],
+    feature: "tint",
   },
   {
     slug: "fleet",
@@ -616,8 +617,8 @@ export const reviews: Review[] = [
 export const reviewById = (id: string) => reviews.find((r) => r.id === id);
 
 /* ──────────────────────────────── Gallery ────────────────────────────────── */
-export type GalleryCategory = "Detailing" | "Ceramic" | "Lighting" | "Audio" | "Fleet";
-export const galleryCategories: GalleryCategory[] = ["Detailing", "Ceramic", "Lighting", "Audio", "Fleet"];
+export type GalleryCategory = "Detailing" | "Ceramic" | "Tint" | "Lighting" | "Audio" | "Fleet";
+export const galleryCategories: GalleryCategory[] = ["Detailing", "Ceramic", "Tint", "Lighting", "Audio", "Fleet"];
 export type GalleryItem = {
   /** A real photo… */
   photo?: PhotoSlug;
@@ -637,7 +638,9 @@ export const gallery: GalleryItem[] = [
   { photo: "z06-frunk-engine-bay", title: "2025 C8 Z06", caption: "Wash, frunk + engine bay detail, decon, paint enhancement, professional 4-year ceramic on everything — glass, paint, PPF, wheels, jambs, engine bay, carbon fiber, trim.", alt: "Detailed frunk and engine bay of a 2025 Corvette C8 Z06", categories: ["Ceramic", "Detailing"] },
   { photo: "jeep-gladiator", title: "Jeep Gladiator", caption: "Detailed wash, mechanical + chemical decon, 6-month ceramic sealant.", alt: "Grey Jeep Gladiator after wash, decontamination and ceramic sealant", categories: ["Detailing", "Ceramic"] },
   { photo: "ford-explorer", title: "2021 Ford Explorer", caption: "Full exterior detail, paint decon, 6–9 month sealant.", alt: "Grey 2021 Ford Explorer after a full exterior detail", categories: ["Detailing"] },
-  { photo: "tnb-van-fleet", title: "T.N. Bowes Heating & Air — service van", caption: "Fleet work: bubble-free window tint on a Ford Transit service van.", alt: "Red T.N. Bowes Heating & Air Conditioning Ford Transit van under the hexagon LED ceiling", categories: ["Fleet"] },
+  { photo: "tint-lucid-gravity-front", title: "Lucid Gravity — window tint", caption: "Fresh tint on a Lucid Gravity, under the hex lights.", alt: "Grey Lucid Gravity with freshly tinted windows under the hexagon LED ceiling in the shop", categories: ["Tint"] },
+  { photo: "tnb-van-fleet", title: "T.N. Bowes Heating & Air — service van", caption: "Fleet work: bubble-free window tint on a Ford Transit service van.", alt: "Red T.N. Bowes Heating & Air Conditioning Ford Transit van under the hexagon LED ceiling", categories: ["Fleet", "Tint"] },
+  { photo: "tint-chevy-malibu", title: "Chevy Malibu — window tint", caption: "Dark, even tint on a black Malibu.", alt: "Black Chevrolet Malibu with dark tinted windows in the shop bay under the hexagon LED ceiling", categories: ["Tint"] },
   { photo: "z06-foam-wash", title: "2025 C8 Z06 — the wash", caption: "Foam first, always. Every detail starts with a detailed wash.", alt: "Corvette Z06 covered in thick foam during a detailed wash", categories: ["Detailing"] },
   { photo: "chevy-trax", title: "2025 Chevy Trax", caption: "Polish + ceramic coating.", alt: "Silver 2025 Chevy Trax after polish and ceramic coating", categories: ["Ceramic"] },
   { photo: "toyota-tacoma", title: "Toyota Tacoma", caption: "Exterior detail.", alt: "Black Toyota Tacoma after an exterior detail", categories: ["Detailing"] },
@@ -645,6 +648,8 @@ export const gallery: GalleryItem[] = [
   { photo: "chevelle-71-rear", title: "'71 Chevelle SS — rear", caption: "Ceramic coating. The gloss holds from every angle.", alt: "Rear three-quarter view of a burgundy 1971 Chevelle SS with chrome bumper and wheels under the hexagon LED ceiling", categories: ["Ceramic"] },
   { photo: "c6-corvette-flag", title: "C6 Corvette — reflections", caption: "Full exterior detail — clear enough to read the flag in the paint.", alt: "The American flag on the shop wall reflected in the glossy red fender of a C6 Corvette", categories: ["Detailing"] },
   { photo: "c6-corvette-interior", title: "C6 Corvette — interior", caption: "Full interior detail — the inside gets the same attention.", alt: "Clean black leather interior of a red C6 Corvette seen through the open driver's door", categories: ["Detailing"] },
+  { photo: "tint-lucid-gravity-side", title: "Lucid Gravity — side glass", caption: "Window tint. Clean edges on every pane.", alt: "Side view of a grey Lucid Gravity with dark tinted side windows in the shop bay", categories: ["Tint"] },
+  { photo: "tint-honda-civic", title: "Honda Civic — window tint", caption: "Window tint on a grey Civic sedan.", alt: "Grey Honda Civic sedan with dark tinted windows parked in front of autumn trees", categories: ["Tint"] },
   { photo: "mike-pressure-wash", title: "On the job", caption: "Real person, real work.", alt: "Mike pressure-washing a car, wearing a Mike's Automotive Detailing IGL shirt", categories: ["Detailing"] },
 ];
 
@@ -795,6 +800,56 @@ export const harnessFix = {
     position: "50% 50%",
   },
 } as const;
+
+// Tint page → "Fresh tint": Mike's own tint jobs. Add a job by adding a photo to
+// scripts/process-images.mjs and a line here. `span` is the tile's place in the grid.
+export const tintShowcase: {
+  show: boolean;
+  eyebrow: string;
+  titleA: string;
+  titleB: string;
+  lead: string;
+  shots: { photo: PhotoSlug; label: string; caption: string; alt: string; position?: string; shape: "wide" | "tall" | "banner" }[];
+} = {
+  show: true,
+  eyebrow: "Fresh tint · Out of our bay",
+  titleA: "Dark glass.",
+  titleB: "Clean edges.",
+  lead: "A few recent tint jobs. Look close at the edges: no bubbles, no gaps, no peeling corners.",
+  shots: [
+    {
+      photo: "tint-lucid-gravity-side",
+      label: "Lucid Gravity",
+      caption: "Every side window done, even shade front to back.",
+      alt: "Side view of a grey Lucid Gravity with dark tinted side windows in the shop bay",
+      position: "50% 45%",
+      shape: "wide",
+    },
+    {
+      photo: "tint-chevy-malibu",
+      label: "Chevy Malibu",
+      caption: "Black car, dark tint, under the hex lights.",
+      alt: "Black Chevrolet Malibu with dark tinted windows in the shop bay under the hexagon LED ceiling",
+      position: "50% 60%",
+      shape: "tall",
+    },
+    {
+      photo: "tint-through-glass",
+      label: "From the inside",
+      caption: "Window halfway down. Below the glass edge you're looking through the tint. Above it, nothing.",
+      alt: "View from inside a car through a half-lowered tinted window: the shop wall and American flag look darker through the tinted glass than above its edge",
+      position: "50% 55%",
+      shape: "tall",
+    },
+    {
+      photo: "tint-honda-civic",
+      label: "Honda Civic",
+      caption: "Tinted and back outside in the daylight.",
+      alt: "Grey Honda Civic sedan with dark tinted windows parked in front of autumn trees",
+      shape: "banner",
+    },
+  ],
+};
 
 export const lightingExamples: { show: boolean; note: string; items: LightingExample[] } = {
   show: true,
